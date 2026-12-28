@@ -10,7 +10,7 @@ array = planar_array(13, 13, dx = 0.5, dy = 0.5)
 
 beam_shape = Ellipse(12°, 1°, (0.0, 0.0))
 guard_shape = Ellipse(12° + 0.2, 1° + 0.2, (0.0, 0.0))
-null_shape = Circle(8°, (0.0, -0.5))
+null_shape = ArraySynthesis.Circle(8°, (0.0, -0.5))
 beam_region = region(beam_shape, step = 1°)
 sl_region  = visible_region(guard_shape, null_shape; step = 4°, bandpass = 0.0, filtered = false)
 null_region = region(null_shape, step = 2°)

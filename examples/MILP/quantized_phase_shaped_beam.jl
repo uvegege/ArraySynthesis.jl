@@ -1,6 +1,6 @@
 using ArraySynthesis
 using ArraySynthesis: °, dB
-MosekTools, Mosek
+using MosekTools, Mosek
 
 N = 32
 array = symmetric_linear_array(N; d = 0.5)
@@ -24,8 +24,8 @@ result_taper = synthesize(array, p, obj, qp2, MILP(), Mosek.Optimizer; time_limi
 
 
 theta_vals = -π/2:0.001:π/2
-af_quantized1 = 20 .* log10.(max.([abs(array_factor(array, qp, result_free.weights, [ThetaDirection(θ)])[1]) for θ in theta_vals], 1e-12))
-af_quantized2 = 20 .* log10.(max.([abs(array_factor(array, qp, result_taper.weights, [ThetaDirection(θ)])[1]) for θ in theta_vals], 1e-12))
+af_quantized1 = 20 .* log10.(max.([abs(array_factor(array, qp1, result_free.weights, [ThetaDirection(θ)])[1]) for θ in theta_vals], 1e-12))
+af_quantized2 = 20 .* log10.(max.([abs(array_factor(array, qp2, result_taper.weights, [ThetaDirection(θ)])[1]) for θ in theta_vals], 1e-12))
 af_continuous = 20 .* log10.(max.([abs(array_factor(array, ConjugateSymmetricWeights(), result_cont.weights, [ThetaDirection(θ)])[1]) for θ in theta_vals], 1e-12))
 
 using GLMakie
@@ -36,11 +36,11 @@ lines!(ax, theta_vals, af_quantized2, linewidth = 2, label = "QuantizedPhase (ta
 lines!(ax, theta_vals, af_continuous, linewidth = 2, label = "Continuous")
 ylims!(-60, 4); axislegend(position = :lt)
 ax2 = Axis(fig[1,2], title = "|w[n]|")
-stem!(ax2, 1:length(result.weights), abs.(result_free.weights))
-stem!(ax2, 1:length(result.weights), abs.(result_taper.weights))
+stem!(ax2, 1:length(result_free.weights), abs.(result_free.weights))
+stem!(ax2, 1:length(result_taper.weights), abs.(result_taper.weights))
 stem!(ax2, 1:length(result_cont.weights), abs.(result_cont.weights))
 ax3 = Axis(fig[1,3], title = "angle(w[n])")
-stem!(ax3, 1:length(result.weights), rad2deg.(angle.(result_free.weights)))
-stem!(ax3, 1:length(result.weights), rad2deg.(angle.(result_taper.weights)))
+stem!(ax3, 1:length(result_free.weights), rad2deg.(angle.(result_free.weights)))
+stem!(ax3, 1:length(result_taper.weights), rad2deg.(angle.(result_taper.weights)))
 stem!(ax3, 1:length(result_cont.weights), rad2deg.(angle.(result_cont.weights)))
 fig

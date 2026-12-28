@@ -1,6 +1,7 @@
 using ArraySynthesis
 using ArraySynthesis: °, dB
 using HiGHS
+using Mosek, MosekTools
 
 N = 24
 array = symmetric_linear_array(N; d = 0.5)

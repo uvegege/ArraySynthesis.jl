@@ -1,7 +1,7 @@
 using ArraySynthesis
 using ArraySynthesis: °, dB
 using LinearAlgebra
-using HiGHS
+using Clarabel
 
 array = uniform_linear_array(22)
 coef = ComplexWeights()

@@ -33,6 +33,7 @@ result = synthesize(array, [p1, p2], obj, coef, LP(), Mosek.Optimizer)
 max_activity = [maximum(abs(result.weights[k][n]) for k in eachindex(result.weights)) for n in eachindex(result.weights[1])]
 active = max_activity .> 1e-5
 
+using GLMakie
 fig = Figure()
 ax = Axis(fig[1,1], xlabel="x/λ", ylabel="y/λ", title="Active: $(sum(active)) / $(length(active))")
 scatter!(ax, array.positions[1, .!active], array.positions[2, .!active], color=:red, marker=:x, markersize=6)

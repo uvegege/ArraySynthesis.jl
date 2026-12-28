@@ -70,6 +70,7 @@ mc_patterns_db = [
     for _ in 1:mc_trials
 ]
 
+using GLMakie
 fig = Figure()
 ax = Axis(fig[1, 1], xlabel = "θ (deg)", ylabel = "|AF| (dB)")
 for (i, af_mc_db) in enumerate(mc_patterns_db)

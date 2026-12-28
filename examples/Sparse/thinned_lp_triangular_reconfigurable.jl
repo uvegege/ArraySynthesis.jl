@@ -40,12 +40,12 @@ array_full = centered_triangular_array(13, 19)
 array = SymmetricArray(symmetrize(array_full.positions)...)
 
 focused_main = uv(0°, 0°)
-focused_guard = Circle(0.17, (0.0, 0.0))
+focused_guard = ArraySynthesis.Circle(0.17, (0.0, 0.0))
 focused_sl = visible_region(focused_guard; step = 4°, bandpass = 0.0, filtered = false)
 p1 = pattern(beam(focused_main), sidelobes(focused_sl, sll))
 
-circular_main = Circle(0.2, (0.0, 0.0))
-circular_guard = Circle(0.4, (0.0, 0.0))
+circular_main = ArraySynthesis.Circle(0.2, (0.0, 0.0))
+circular_guard = ArraySynthesis.Circle(0.4, (0.0, 0.0))
 circular_region = region(circular_main; step = 2°)
 circular_sl = visible_region(circular_guard; step = 4°, bandpass = 0.0, filtered = false)
 p2 = pattern(shaped_beam(circular_region, 1.0, ripple = ripple), sidelobes(circular_sl, sll))
@@ -111,10 +111,10 @@ for k in 1:4
     ax = Axis(fig[row, col], xlabel = "u", ylabel = "v", title = titles[k])
     af_db = pattern_db(array, coef, result.weights[k], dirs, length(U), length(V))
     af_db[.!inside_visible] .= NaN
-    heatmap!(ax, U, V, af_db, colorrange = (-40, 0), colormap = parula_cm)
+    heatmap!(ax, U, V, af_db, colorrange = (-40, 0), colormap = :jet)
 end
 
-Colorbar(fig[1:2, 4], colorrange = (-40, 0), label = "|AF| (dB)", colormap = parula_cm)
+Colorbar(fig[1:2, 4], colorrange = (-40, 0), label = "|AF| (dB)", colormap = :jet)
 fig
 
 

@@ -8,10 +8,10 @@ using Mosek, MosekTools
 
 array = symmetric_planar_array(14, 14, dx = 0.5, dy = 0.5)
 
-beam_region = region(Circle(0.2, (0.0, 0.0)), step = 2°)
-null_region = region(Circle(7°, (sin(96°)*cos(45°), sin(96°)*sin(45°))), step = 2°)
-sl_region = visible_region(Circle(0.2, (0.0, 0.0)),
-                              Circle(7°, (sin(96°)*cos(45°), sin(96°)*sin(45°))); step = 4°, bandpass = 0.1)
+beam_region = region(ArraySynthesis.Circle(0.2, (0.0, 0.0)), step = 2°)
+null_region = region(ArraySynthesis.Circle(7°, (sin(96°)*cos(45°), sin(96°)*sin(45°))), step = 2°)
+sl_region = visible_region(ArraySynthesis.Circle(0.2, (0.0, 0.0)),
+                              ArraySynthesis.Circle(7°, (sin(96°)*cos(45°), sin(96°)*sin(45°))); step = 4°, bandpass = 0.1)
 
 p = pattern(shaped_beam(beam_region, 1.0, ripple = 3dB),
     sidelobes(null_region, -45dB),
@@ -42,9 +42,9 @@ dirs = [UVDirection(u,v) for u in U, v in V]
 AF = array_factor(array, coef, result.weights, dirs)
 af_vals = reshape(20 .* log10.(abs.(getindex.(AF, 1)) .+ 1e-12), length(U), length(V))
 af_vals = [max(af_i, -45) for af_i in af_vals]
-image!(ax3, af_vals, colormap = parula_cm)
+image!(ax3, af_vals, colormap = :jet)
 ax3 = Axis3(fig[2,2])
-surface!(ax3, U, V, af_vals, colormap = parula_cm)
+surface!(ax3, U, V, af_vals, colormap = :jet)
 fig
 
 fig

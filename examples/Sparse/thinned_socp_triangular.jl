@@ -64,8 +64,8 @@ dirs = [UVDirection(u,v) for u in U, v in V]
 AF = array_factor(array, coef, result.weights, dirs)
 af_vals = reshape(20 .* log10.(abs.(getindex.(AF, 1)) .+ 1e-12), length(U), length(V))
 af_vals = [max(af_i, -50) for af_i in af_vals]
-heatmap!(ax3, U, V, af_vals, colormap = parula_cm, colorrange = (-50, 0))
+heatmap!(ax3, U, V, af_vals, colormap = :jet, colorrange = (-50, 0))
 ax3 = Axis3(fig[2,2])
-surface!(ax3, U, V, af_vals, colormap = parula_cm)
+surface!(ax3, U, V, af_vals, colormap = :jet)
 fig
 end

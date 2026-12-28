@@ -82,9 +82,9 @@ array_factor_reim(model, array, points, weights::QuantizedPhase, vars) = array_f
 array_factor_reim(model, array, points, weights::QuantizedWeights, vars) = array_factor_reim(model, array, points, ComplexWeights(), vars)
 
 phase_direction(p::ThetaDirection) = (sin(p.θ), 0.0, cos(p.θ))
-phase_direction(β::UVDirection) = (β.u, β.v, sqrt(1.0 - β.u^2 - β.v^2))
+phase_direction(β::UVDirection) = (β.u, β.v, sqrt(max(0.0, 1.0 - β.u^2 - β.v^2)))
 phase_direction(β::Number) = (sin(β), 0.0, cos(β))
-phase_direction(β::Tuple{<:Real, <:Real}) = (β[1], β[2], sqrt(1.0 - β[1]^2 - β[2]^2))
+phase_direction(β::Tuple{<:Real, <:Real}) = (β[1], β[2], sqrt(max(0.0, 1.0 - β[1]^2 - β[2]^2)))
 
 #phase_direction(β::AbstractVector{<:Real}) = length(β) == 3 ? collect(β) : error("β vector must have length 3.")
 
@@ -168,6 +168,7 @@ end
 function l1_bound!(model, t, vars::AmplitudeVariables, formulation)
     for n in eachindex(t)
         @constraint(model, t[n] >= vars.a[n])
+        @constraint(model, t[n] >= -vars.a[n])
     end
 end
 

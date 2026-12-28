@@ -42,10 +42,10 @@ struct MinPower <: DirectObjective end
 
 Minimize the sidelobe level over one or more regions.
 """
-struct MinSLL{R, L} <: DirectObjective
+struct MinSLL{R, L, U} <: DirectObjective
     regions::Vector{R}
     lower_bound::L
-    upper_bound::L
+    upper_bound::U
 end
 
 MinSLL(region::Region; lower_bound = 0.0, upper_bound = -20.0dB) = MinSLL([region]; lower_bound, upper_bound)
@@ -135,7 +135,7 @@ power_expression(vars::SparseVariables) = power_expression(vars.variables)
 power_expression(vars::AmplitudeVariables) = sum(vars.a[n]^2 for n in eachindex(vars.a))
 
 function power_expression(vars::WeightVariables)
-    return sum(vars.w_re[n]^2 for n in eachindex(vars.w_re)) + sum(vars.w_im[n]^2 for n in eachindex(vars.w_im))
+    return sum(vars.w_re[n]^2 for n in eachindex(vars.w_re)) + sum(vars.w_im[n]^2 for n in eachindex(vars.w_im); init = 0.0)
 end
 
 function objective!(model, ::MinPower, pattern, array, weights, vars, formulation)
@@ -168,7 +168,7 @@ function constrain_sll_objective!(model, objective::MinSLL, pattern, array, weig
     t = @variable(model, [1:length(objective.regions)])
     for (i, region) in enumerate(objective.regions)
         objective.lower_bound !== nothing && @constraint(model, t[i] >= objective.lower_bound)
-        objective.lower_bound !== nothing && @constraint(model, t[i] <= objective.upper_bound)
+        objective.upper_bound !== nothing && @constraint(model, t[i] <= objective.upper_bound)
         region_sll_constraints!(model, region, t[i], array, weights, vars, formulation, robustness)
     end
     return t
